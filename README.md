@@ -8,20 +8,21 @@ OS ................ NixOS, nix-darwin
 Uptime ............ 23 years
 Host .............. <a href="https://ethz.ch">ETH Zürich</a>
 Kernel ............ BSc CS, then MSc Secure &amp; Reliable Systems
-Shell ............. nushell
-Editor ............ Neovim (<a href="https://github.com/bfeitknecht/omnvf">omnvf</a>)
+Shell ............. Nushell
+Editor ............ Neovim (nvf)
+Visual ............ <a href="https://zed.dev">Zed</a>
 Infra ............. <a href="https://github.com/bfeitknecht/infra">Talos Linux, Kubernetes, Flux</a>
-Languages.Code .... Haskell, Rust, OCaml, Lean, Typst, Nix
+Languages.Code .... Rust, Python, C, Haskell, Java, Shell
 Languages.Real .... Swiss German, German, English, French
-Contact ........... <a href="mailto:io@0xbf.ch">io@0xbf.ch</a>, <a href="https://0xbf.ch">0xbf.ch</a>, <a href="https://blog.0xbf.ch">blog</a>
+Contact ........... <a href="https://0xbf.ch">0xbf.ch</a>
 Webring ........... <a href="https://bruceroettgers.eu">&lt;-</a> <a href="https://polyring.ch">polyring</a> <a href="https://xyquadrat.ch">-&gt;</a>
 
 <b>GitHub Stats</b>
 --------------------------------------------------------
-Repos ............. 31
+Repos ............. 30
 Stars ............. 22
 Commits ........... 9,352
-Lines of Code ..... 683,326 (3,239,264++, 2,555,938--)
+Lines of Code ..... 683,768 (3,239,583++, 2,555,815--)
 </pre>
 <!-- macchina:end -->
 
