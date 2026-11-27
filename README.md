@@ -1,9 +1,7 @@
 ![](https://img.shields.io/badge/Degree-BSc_CS_@_ETH_Zürich-blue?logo=ethz) ![Profile Views](https://komarev.com/ghpvc/?username=bfeitknecht)
 
-<p align="left">
-  <img src="https://github-readme-stats.vercel.app/api?username=bfeitknecht&show_icons=true&count_private=true&show=prs_merged" height="165" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=bfeitknecht&exclude_repo=ES-mini-project&layout=compact" height="165" />
-</p>
+<!-- macchina:start -->
+<!-- macchina:end -->
 
 # Grüezi!
 
@@ -36,7 +34,22 @@ If you'd like to get in touch don't hesitate to contact me! I'm always happy to 
 Because who doesn't love some nice graphs and numbers? That's what it's all about in the end!
 
 <p align="left">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=bfeitknecht&theme=github" height="165" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=bfeitknecht&theme=github&utcOffset=1" height="165" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://bfeitknecht.vercel.app/api/stats?theme=dark" />
+    <img alt="GitHub stats" src="https://bfeitknecht.vercel.app/api/stats?theme=light" height="150" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://bfeitknecht.vercel.app/api/streak?theme=dark" />
+    <img alt="Contribution streak" src="https://bfeitknecht.vercel.app/api/streak?theme=light" height="150" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://bfeitknecht.vercel.app/api/productive?theme=dark" />
+    <img alt="Commits by hour of day" src="https://bfeitknecht.vercel.app/api/productive?theme=light" height="150" />
+  </picture>
+  <a href="https://blog.0xbf.ch">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://bfeitknecht.vercel.app/api/posts?theme=dark" />
+      <img alt="Latest blog posts" src="https://bfeitknecht.vercel.app/api/posts?theme=light" height="150" />
+    </picture>
+  </a>
 </p>
-  

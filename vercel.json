@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "functions": {
+    "api/*.ts": { "maxDuration": 30 }
+  },
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- api lib vercel.json package.json bun.lock"
+}
