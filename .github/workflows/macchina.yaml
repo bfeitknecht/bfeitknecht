@@ -23,7 +23,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
-      - run: bun install --frozen-lockfile
+      # No install: the script uses only Bun and node: modules. The dev
+      # dependencies (TypeScript, Vercel CLI) are for the dev shell.
       - run: bun run readme
         env:
           # A fine-grained token with read access to all repositories counts

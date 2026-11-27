@@ -1,0 +1,4 @@
+# Recipients: age170rm… the owner (anti, the backup), age1990uq… devil.
+creation_rules:
+  - path_regex: secrets/.*\.sops\.ya?ml$
+    age: age170rmcek6zuhx4gd837elruddvhxha56ekqlkfu2ty6lpagxhsdrq6ra8ju,age1990uq7eht9kgf3munu6ym8jkltjeaj8ga50rq7mrcg9r77w723msq7wrnr

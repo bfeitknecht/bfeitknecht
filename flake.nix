@@ -17,10 +17,16 @@
       devShells = forAll (pkgs: {
         default = pkgs.mkShell {
           packages = [
+            pkgs.age
             pkgs.bun
-            pkgs.nodejs
             pkgs.nixfmt
+            pkgs.nodejs
+            pkgs.sops
           ];
+          # nixpkgs has no Vercel CLI. bun.lock pins it as a dev dependency.
+          shellHook = ''
+            export PATH="$PWD/node_modules/.bin:$PATH"
+          '';
         };
       });
     };
