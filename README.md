@@ -7,7 +7,7 @@
 OS ................ NixOS, nix-darwin
 Uptime ............ 23 years
 Host .............. <a href="https://ethz.ch">ETH Zürich</a>
-Kernel ............ BSc CS, then MSc Secure &amp; Reliable Systems
+Kernel ............ BSc CS, then MSc Secure and Reliable Systems
 Shell ............. Nushell
 Editor ............ Neovim (nvf)
 Visual ............ <a href="https://zed.dev">Zed</a>
