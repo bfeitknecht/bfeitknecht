@@ -7,7 +7,7 @@
 OS ................ NixOS, nix-darwin
 Uptime ............ 23 years
 Host .............. <a href="https://ethz.ch">ETH Zürich</a>
-Kernel ............ BSc CS, then MSc Secure and Reliable Systems
+Kernel ............ BSc CS, then MSc Secure &amp; Reliable Systems
 Shell ............. Nushell
 Editor ............ Neovim (nvf)
 Visual ............ <a href="https://zed.dev">Zed</a>
@@ -21,8 +21,8 @@ Webring ........... <a href="https://bruceroettgers.eu">&lt;-</a> <a href="https
 --------------------------------------------------------
 Repos ............. 30
 Stars ............. 22
-Commits ........... 9,352
-Lines of Code ..... 683,768 (3,239,583++, 2,555,815--)
+Commits ........... 9,373
+Lines of Code ..... 683,986 (3,240,225++, 2,556,239--)
 </pre>
 <!-- macchina:end -->
 
