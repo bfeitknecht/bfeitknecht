@@ -3,7 +3,11 @@ import { profile, yearly } from "../lib/github.js";
 import { card, esc, num, respond } from "../lib/svg.js";
 
 interface Year {
-  contributionCalendar: { weeks: { contributionDays: { date: string; contributionCount: number }[] }[] };
+  contributionCalendar: {
+    weeks: {
+      contributionDays: { date: string; contributionCount: number }[];
+    }[];
+  };
 }
 
 const TZ = "Europe/Zurich";
@@ -32,18 +36,41 @@ function column(x: number, label: string, value: string, sub: string): string {
 export function GET(request: Request): Promise<Response> {
   return respond(request, async (t) => {
     const p = await profile();
-    const ys = await yearly<Year>(p.createdAt, "contributionCalendar { weeks { contributionDays { date contributionCount } } }");
+    const ys = await yearly<Year>(
+      p.createdAt,
+      "contributionCalendar { weeks { contributionDays { date contributionCount } } }",
+    );
     const days: Day[] = ys
-      .flatMap((y) => y.contributionCalendar.weeks.flatMap((w) => w.contributionDays))
+      .flatMap((y) =>
+        y.contributionCalendar.weeks.flatMap((w) => w.contributionDays),
+      )
       .map((d) => ({ date: d.date, count: d.contributionCount }))
       .sort((a, b) => a.date.localeCompare(b.date));
     const today = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
     const s = streaks(days, today);
     const body = [
-      column(20, "contributions", num(s.total), `since ${fmt(p.createdAt.slice(0, 10), true)}`),
-      column(170, "current streak", `${num(s.current.length)} d`, range(s.current)),
-      column(320, "longest streak", `${num(s.longest.length)} d`, range(s.longest)),
+      column(
+        20,
+        "contributions",
+        num(s.total),
+        `since ${fmt(p.createdAt.slice(0, 10), true)}`,
+      ),
+      column(
+        170,
+        "current streak",
+        `${num(s.current.length)} d`,
+        range(s.current),
+      ),
+      column(
+        320,
+        "longest streak",
+        `${num(s.longest.length)} d`,
+        range(s.longest),
+      ),
     ].join("\n");
-    return card({ title: "contribution streak", width: 480, height: 150, body }, t);
+    return card(
+      { title: "contribution streak", width: 480, height: 150, body },
+      t,
+    );
   });
 }

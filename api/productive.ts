@@ -8,7 +8,11 @@ interface Page {
   user: {
     repositories: {
       pageInfo: { hasNextPage: boolean; endCursor: string | null };
-      nodes: { defaultBranchRef: { target: { history?: { nodes: { authoredDate: string }[] } } } | null }[];
+      nodes: {
+        defaultBranchRef: {
+          target: { history?: { nodes: { authoredDate: string }[] } };
+        } | null;
+      }[];
     };
   };
 }
@@ -30,7 +34,9 @@ async function authorDates(id: string): Promise<string[]> {
   do {
     const page: Page = await graphql<Page>(query, { login: LOGIN, id, after });
     const conn = page.user.repositories;
-    for (const r of conn.nodes) for (const c of r.defaultBranchRef?.target.history?.nodes ?? []) out.push(c.authoredDate);
+    for (const r of conn.nodes)
+      for (const c of r.defaultBranchRef?.target.history?.nodes ?? [])
+        out.push(c.authoredDate);
     after = conn.pageInfo.hasNextPage ? conn.pageInfo.endCursor : null;
   } while (after);
   return out;
@@ -64,7 +70,10 @@ export function GET(request: Request): Promise<Response> {
       })
       .join("");
     const ticks = [0, 6, 12, 18, 23]
-      .map((h) => `<text x="${left + h * step + w / 2}" y="136" text-anchor="middle" class="muted" font-size="10">${h}h</text>`)
+      .map(
+        (h) =>
+          `<text x="${left + h * step + w / 2}" y="136" text-anchor="middle" class="muted" font-size="10">${h}h</text>`,
+      )
       .join("");
     const body = `<text x="460" y="32" text-anchor="end" class="small muted">peak ${peak}h, ${TZ}</text>
 <line x1="${left}" x2="460" y1="${base + 0.5}" y2="${base + 0.5}" stroke="${t.border}"/>

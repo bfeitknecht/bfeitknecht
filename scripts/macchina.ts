@@ -16,12 +16,20 @@ const LOC_EXCLUDE = new Set<string>(["macho"]);
 type Part = string | { text: string; href: string };
 
 function html(s: string): string {
-  return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  return s
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
 export function row(label: string, parts: Part[]): string {
   const dots = ".".repeat(Math.max(2, WIDTH - label.length - 2));
-  const value = parts.map((p) => (typeof p === "string" ? html(p) : `<a href="${html(p.href)}">${html(p.text)}</a>`));
+  const value = parts.map((p) =>
+    typeof p === "string"
+      ? html(p)
+      : `<a href="${html(p.href)}">${html(p.text)}</a>`,
+  );
   return `${html(label)} ${dots} ${value.join("")}`;
 }
 
@@ -49,7 +57,12 @@ export function render(live: Live, now: Date): string {
     row("Shell", ["Nushell"]),
     row("Editor", ["Neovim (nvf)"]),
     row("Visual", [{ text: "Zed", href: "https://zed.dev" }]),
-    row("Infra", [{ text: "Talos Linux, Kubernetes, Flux", href: "https://github.com/bfeitknecht/infra" }]),
+    row("Infra", [
+      {
+        text: "Talos Linux, Kubernetes, Flux",
+        href: "https://github.com/bfeitknecht/infra",
+      },
+    ]),
     row("Languages.Code", ["Rust, Python, C, Haskell, Java, Shell"]),
     row("Languages.Real", ["Swiss German, German, English, French"]),
     row("Contact", [{ text: "0xbf.ch", href: "https://0xbf.ch" }]),
@@ -65,7 +78,9 @@ export function render(live: Live, now: Date): string {
     row("Repos", [n(live.repos)]),
     row("Stars", [n(live.stars)]),
     row("Commits", [n(live.commits)]),
-    row("Lines of Code", [`${n(live.added - live.deleted)} (${n(live.added)}++, ${n(live.deleted)}--)`]),
+    row("Lines of Code", [
+      `${n(live.added - live.deleted)} (${n(live.added)}++, ${n(live.deleted)}--)`,
+    ]),
   ];
   return `<pre>\n${lines.join("\n")}\n</pre>`;
 }
@@ -76,7 +91,9 @@ interface Contributor {
 }
 
 /** Lines I added and deleted in one repository. GitHub answers 202 while it computes the numbers. */
-async function lines(repo: string): Promise<{ added: number; deleted: number }> {
+async function lines(
+  repo: string,
+): Promise<{ added: number; deleted: number }> {
   for (let attempt = 0; attempt < 6; attempt++) {
     const res = await rest(`/repos/${LOGIN}/${repo}/stats/contributors`);
     if (res.status === 202) {
@@ -84,8 +101,11 @@ async function lines(repo: string): Promise<{ added: number; deleted: number }> 
       continue;
     }
     if (res.status === 204) return { added: 0, deleted: 0 }; // empty repository
-    if (!res.ok) throw new Error(`${repo}: stats/contributors HTTP ${res.status}`);
-    const me = ((await res.json()) as Contributor[]).find((c) => c.author?.login === LOGIN);
+    if (!res.ok)
+      throw new Error(`${repo}: stats/contributors HTTP ${res.status}`);
+    const me = ((await res.json()) as Contributor[]).find(
+      (c) => c.author?.login === LOGIN,
+    );
     return {
       added: me?.weeks.reduce((s, w) => s + w.a, 0) ?? 0,
       deleted: me?.weeks.reduce((s, w) => s + w.d, 0) ?? 0,
@@ -96,10 +116,10 @@ async function lines(repo: string): Promise<{ added: number; deleted: number }> 
 
 async function live(): Promise<Live> {
   const p = await profile();
-  const ys = await yearly<{ totalCommitContributions: number; restrictedContributionsCount: number }>(
-    p.createdAt,
-    "totalCommitContributions restrictedContributionsCount",
-  );
+  const ys = await yearly<{
+    totalCommitContributions: number;
+    restrictedContributionsCount: number;
+  }>(p.createdAt, "totalCommitContributions restrictedContributionsCount");
   let added = 0;
   let deleted = 0;
   for (const r of p.repos) {
@@ -111,7 +131,10 @@ async function live(): Promise<Live> {
   return {
     repos: p.repos.length,
     stars: p.repos.reduce((s, r) => s + r.stars, 0),
-    commits: ys.reduce((s, y) => s + y.totalCommitContributions + y.restrictedContributionsCount, 0),
+    commits: ys.reduce(
+      (s, y) => s + y.totalCommitContributions + y.restrictedContributionsCount,
+      0,
+    ),
     added,
     deleted,
   };

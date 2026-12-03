@@ -18,7 +18,9 @@ export function GET(request: Request): Promise<Response> {
     const sum = (f: (y: Year) => number) => ys.reduce((a, y) => a + f(y), 0);
     const stars = p.repos.reduce((a, r) => a + r.stars, 0);
     // Private contributions are only visible as one restricted count; add them to commits.
-    const commits = sum((y) => y.totalCommitContributions + y.restrictedContributionsCount);
+    const commits = sum(
+      (y) => y.totalCommitContributions + y.restrictedContributionsCount,
+    );
     const left: [string, number][] = [
       ["Stars", stars],
       ["Commits", commits],
@@ -33,6 +35,9 @@ export function GET(request: Request): Promise<Response> {
       ...left.map(([l, v], i) => leader(20, 70 + i * 30, l, num(v), 26)),
       ...right.map(([l, v], i) => leader(250, 70 + i * 30, l, num(v), 26)),
     ];
-    return card({ title: "github stats", width: 480, height: 150, body: rows.join("\n") }, t);
+    return card(
+      { title: "github stats", width: 480, height: 150, body: rows.join("\n") },
+      t,
+    );
   });
 }

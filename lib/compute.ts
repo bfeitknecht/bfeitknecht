@@ -42,14 +42,25 @@ export function streaks(days: Day[], today: string): Streaks {
   for (; i >= 0; i--) {
     const d = past[i];
     if (!d || d.count === 0) break;
-    current = { length: current.length + 1, start: d.date, end: current.end ?? d.date };
+    current = {
+      length: current.length + 1,
+      start: d.date,
+      end: current.end ?? d.date,
+    };
   }
   return { total, current, longest };
 }
 
 /** Count timestamps per hour of the day (0 to 23) in the given time zone. */
-export function hourHistogram(timestamps: string[], timeZone: string): number[] {
-  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone });
+export function hourHistogram(
+  timestamps: string[],
+  timeZone: string,
+): number[] {
+  const fmt = new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    hourCycle: "h23",
+    timeZone,
+  });
   const bins = Array.from({ length: 24 }, () => 0);
   for (const ts of timestamps) {
     const h = Number(fmt.format(new Date(ts)));
@@ -67,7 +78,9 @@ export interface Post {
 function decode(s: string): string {
   return s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h: string) =>
+      String.fromCodePoint(parseInt(h, 16)),
+    )
     .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)))
     .replaceAll("&lt;", "<")
     .replaceAll("&gt;", ">")
@@ -86,9 +99,17 @@ export function parseAtom(xml: string): Post[] {
   for (const [, entry = ""] of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
     const title = entry.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1];
     const url =
-      entry.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/)?.[1] ?? entry.match(/<link[^>]*href="([^"]+)"/)?.[1];
-    const date = entry.match(/<published>([^<]+)<\/published>/)?.[1] ?? entry.match(/<updated>([^<]+)<\/updated>/)?.[1];
-    if (title && url && date) posts.push({ title: decode(title), url: decode(url), published: date.trim().slice(0, 10) });
+      entry.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/)?.[1] ??
+      entry.match(/<link[^>]*href="([^"]+)"/)?.[1];
+    const date =
+      entry.match(/<published>([^<]+)<\/published>/)?.[1] ??
+      entry.match(/<updated>([^<]+)<\/updated>/)?.[1];
+    if (title && url && date)
+      posts.push({
+        title: decode(title),
+        url: decode(url),
+        published: date.trim().slice(0, 10),
+      });
   }
   return posts.sort((a, b) => b.published.localeCompare(a.published));
 }
