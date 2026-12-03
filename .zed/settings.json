@@ -1,0 +1,10 @@
+{
+  "load_direnv": "direct",
+  "format_on_save": "on",
+  "formatter": {
+    "external": {
+      "command": "treefmt",
+      "arguments": ["--stdin", "{buffer_path}"]
+    }
+  }
+}

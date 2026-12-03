@@ -1,0 +1,19 @@
+name: Format
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+# The same check as `just fmt --check` and Zed's format on save: treefmt from
+# the flake, with every formatter pinned by flake.lock.
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - run: nix fmt -- --ci

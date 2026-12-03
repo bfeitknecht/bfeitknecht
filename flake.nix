@@ -12,14 +12,25 @@
         "aarch64-darwin"
       ];
       forAll = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+      # One formatter per file type (treefmt.toml). `nix fmt`, `just fmt`, CI
+      # and Zed's format on save all run this, so the output is the same.
+      treefmt =
+        pkgs:
+        pkgs.writeShellApplication {
+          name = "treefmt";
+          runtimeInputs = [
+            pkgs.prettier
+          ];
+          text = ''exec ${pkgs.lib.getExe pkgs.treefmt} "$@"'';
+        };
     in
     {
       devShells = forAll (pkgs: {
         default = pkgs.mkShell {
           packages = [
+            (treefmt pkgs)
             pkgs.age
             pkgs.bun
-            pkgs.nixfmt
             pkgs.nodejs
             pkgs.sops
           ];
@@ -29,5 +40,6 @@
           '';
         };
       });
+      formatter = forAll treefmt;
     };
 }

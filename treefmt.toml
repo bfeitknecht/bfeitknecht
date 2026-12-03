@@ -1,0 +1,12 @@
+# One formatter per file type. `nix fmt`, `just fmt`, CI and Zed (format on
+# save, .zed/settings.json) all run treefmt with this file: the same output.
+excludes = ["*.sops.*", "flake.lock", "bun.lock"]
+
+[formatter.nix]
+command = "nixfmt"
+includes = ["*.nix"]
+
+[formatter.prettier]
+command = "prettier"
+options = ["--write"]
+includes = ["*.md", "*.ts", "*.js", "*.json", "*.yaml", "*.yml"]
