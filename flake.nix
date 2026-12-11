@@ -19,6 +19,7 @@
         pkgs.writeShellApplication {
           name = "treefmt";
           runtimeInputs = [
+            pkgs.nixfmt
             pkgs.prettier
           ];
           text = ''exec ${pkgs.lib.getExe pkgs.treefmt} "$@"'';
@@ -31,6 +32,7 @@
             (treefmt pkgs)
             pkgs.age
             pkgs.bun
+            pkgs.just
             pkgs.nodejs
             pkgs.sops
           ];
