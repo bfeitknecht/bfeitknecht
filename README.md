@@ -22,7 +22,7 @@ Webring ........... <a href="https://bruceroettgers.eu">&lt;-</a> <a href="https
 Repos ............. 34
 Stars ............. 23
 Commits ........... 10,534
-Lines of Code ..... 1,436,514 (4,846,487++, 3,409,973--)
+Lines of Code ..... 1,436,330 (4,846,259++, 3,409,929--)
 </pre>
 <!-- macchina:end -->
 
