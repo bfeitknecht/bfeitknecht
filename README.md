@@ -19,10 +19,10 @@ Webring ........... <a href="https://bruceroettgers.eu">&lt;-</a> <a href="https
 
 <b>GitHub Stats</b>
 --------------------------------------------------------
-Repos ............. 35
+Repos ............. 42
 Stars ............. 23
-Commits ........... 10,706
-Lines of Code ..... 1,449,620 (5,189,922++, 3,740,302--)
+Commits ........... 10,891
+Lines of Code ..... 1,637,604 (5,580,270++, 3,942,666--)
 </pre>
 <!-- macchina:end -->
 
