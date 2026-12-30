@@ -82,7 +82,8 @@ export function theme(request: Request): Theme {
 
 /**
  * Render a card and wrap it in a response. The Vercel CDN keeps it for 6
- * hours. On error the response is an uncached error card, so a GitHub API
+ * hours, then serves the old card while it renders a new one (for 30 days).
+ * On error the response is an uncached error card, so a GitHub API
  * failure does not stick in the cache.
  */
 export async function respond(
@@ -95,7 +96,7 @@ export async function respond(
       headers: {
         "Content-Type": "image/svg+xml; charset=utf-8",
         "Cache-Control":
-          "public, max-age=3600, s-maxage=21600, stale-while-revalidate=86400",
+          "public, max-age=3600, s-maxage=21600, stale-while-revalidate=2592000",
       },
     });
   } catch (err) {

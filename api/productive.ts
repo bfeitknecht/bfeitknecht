@@ -1,45 +1,49 @@
 import { hourHistogram } from "../lib/compute.js";
-import { graphql, LOGIN, profile } from "../lib/github.js";
+import { graphql, LOGIN, profile, type Repo } from "../lib/github.js";
 import { card, esc, num, respond } from "../lib/svg.js";
 
 const TZ = "Europe/Zurich";
 
-interface Page {
-  user: {
-    repositories: {
-      pageInfo: { hasNextPage: boolean; endCursor: string | null };
-      nodes: {
-        defaultBranchRef: {
-          target: { history?: { nodes: { authoredDate: string }[] } };
-        } | null;
-      }[];
-    };
-  };
-}
+type Commits = Record<
+  string,
+  {
+    defaultBranchRef: {
+      target: { history?: { nodes: { authoredDate: string }[] } };
+    } | null;
+  } | null
+>;
 
-/** Author dates of my last 100 commits on the default branch of every owned repository. */
-async function authorDates(id: string): Promise<string[]> {
-  const query = `query($login: String!, $id: ID!, $after: String) {
-    user(login: $login) {
-      repositories(first: 25, after: $after, ownerAffiliations: OWNER, isFork: false) {
-        pageInfo { hasNextPage endCursor }
-        nodes { defaultBranchRef { target { ... on Commit {
-          history(first: 100, author: { id: $id }) { nodes { authoredDate } }
-        } } } }
-      }
-    }
-  }`;
-  const out: string[] = [];
-  let after: string | null = null;
-  do {
-    const page: Page = await graphql<Page>(query, { login: LOGIN, id, after });
-    const conn = page.user.repositories;
-    for (const r of conn.nodes)
-      for (const c of r.defaultBranchRef?.target.history?.nodes ?? [])
-        out.push(c.authoredDate);
-    after = conn.pageInfo.hasNextPage ? conn.pageInfo.endCursor : null;
-  } while (after);
-  return out;
+/**
+ * Author dates of my last 100 commits on the default branch of every owned
+ * repository. The batches run in parallel: one query for all repositories
+ * takes longer than GitHub's image proxy waits.
+ */
+async function authorDates(id: string, repos: Repo[]): Promise<string[]> {
+  const size = 5;
+  const batches = Array.from(
+    { length: Math.ceil(repos.length / size) },
+    (_, i) => repos.slice(i * size, (i + 1) * size),
+  );
+  const pages = await Promise.all(
+    batches.map((batch) => {
+      const fields = batch.map(
+        (r, i) =>
+          `r${i}: repository(owner: $login, name: ${JSON.stringify(r.name)}) {
+            defaultBranchRef { target { ... on Commit {
+              history(first: 100, author: { id: $id }) { nodes { authoredDate } }
+            } } }
+          }`,
+      );
+      return graphql<Commits>(
+        `query($login: String!, $id: ID!) { ${fields.join("\n")} }`,
+        { login: LOGIN, id },
+      );
+    }),
+  );
+  return pages
+    .flatMap((page) => Object.values(page))
+    .flatMap((r) => r?.defaultBranchRef?.target.history?.nodes ?? [])
+    .map((c) => c.authoredDate);
 }
 
 /** A bar with 4px rounded top corners, anchored on the baseline. */
@@ -53,7 +57,7 @@ function bar(x: number, base: number, w: number, h: number): string {
 export function GET(request: Request): Promise<Response> {
   return respond(request, async (t) => {
     const p = await profile();
-    const bins = hourHistogram(await authorDates(p.id), TZ);
+    const bins = hourHistogram(await authorDates(p.id, p.repos), TZ);
     const max = Math.max(1, ...bins);
     const peak = bins.indexOf(max);
     const left = 20;

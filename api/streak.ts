@@ -30,7 +30,7 @@ function range(s: Streak): string {
 function column(x: number, label: string, value: string, sub: string): string {
   return `<text x="${x}" y="80" font-size="26" font-weight="600">${esc(value)}</text>
 <text x="${x}" y="104" class="small">${esc(label)}</text>
-<text x="${x}" y="124" class="small muted" font-size="10">${esc(sub)}</text>`;
+<text x="${x}" y="124" class="muted" font-size="10">${esc(sub)}</text>`;
 }
 
 export function GET(request: Request): Promise<Response> {
