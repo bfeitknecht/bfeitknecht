@@ -5,7 +5,7 @@
 <b>bfeitknecht@github</b>
 --------------------------------------------------------
 OS ................ NixOS, nix-darwin
-Uptime ............ 23 years
+Uptime ............ 24 years
 Host .............. <a href="https://ethz.ch">ETH Zürich</a>
 Kernel ............ BSc CS, then MSc Secure &amp; Reliable Systems
 Shell ............. Nushell
@@ -21,8 +21,8 @@ Webring ........... <a href="https://bruceroettgers.eu">&lt;-</a> <a href="https
 --------------------------------------------------------
 Repos ............. 43
 Stars ............. 23
-Commits ........... 11,037
-Lines of Code ..... 1,643,040 (5,600,573++, 3,957,533--)
+Commits ........... 11,041
+Lines of Code ..... 1,643,173 (5,600,731++, 3,957,558--)
 </pre>
 <!-- macchina:end -->
 
